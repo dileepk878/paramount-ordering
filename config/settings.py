@@ -8,7 +8,8 @@ SECRET_KEY = os.getenv("SECRET_KEY") or ("dev-only-key" if DEBUG else None)
 ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
 CSRF_TRUSTED_ORIGINS = [o for o in os.getenv("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 
-if os.getenv("VERCEL"):
+ON_VERCEL = bool(os.getenv("VERCEL"))
+if ON_VERCEL:
     ALLOWED_HOSTS.append(".vercel.app")
 
 # Payments and QR codes
@@ -21,7 +22,8 @@ INSTALLED_APPS = ["django.contrib.admin", "django.contrib.auth", "django.contrib
 MIDDLEWARE = ["django.middleware.security.SecurityMiddleware", "whitenoise.middleware.WhiteNoiseMiddleware",
               "django.contrib.sessions.middleware.SessionMiddleware", "django.middleware.common.CommonMiddleware",
               "django.middleware.csrf.CsrfViewMiddleware", "django.contrib.auth.middleware.AuthenticationMiddleware",
-              "django.contrib.messages.middleware.MessageMiddleware"]
+              "django.contrib.messages.middleware.MessageMiddleware",
+              "menu.security.LoginLimit"]
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
 TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True,
@@ -44,5 +46,6 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-LOGIN_URL = "/admin/login/"
+LOGIN_URL = "/staff/login/"
+LOGIN_REDIRECT_URL = "/staff/"
 SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = SITE_URL.startswith("https")

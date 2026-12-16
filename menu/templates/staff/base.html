@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Staff{% endblock %} · Paramount</title>{% include "_style.html" %}
+<style>body{padding-bottom:40px}.bar{background:#f6f7f2;padding:10px 0;border-bottom:1px solid var(--line)}.bar a{margin-right:14px;color:var(--ink);font-weight:600;text-decoration:none}.bar button{padding:4px 12px}
+h1{font-size:24px;margin:20px 0 12px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.card{border:2px solid var(--line);border-radius:14px;padding:14px;color:inherit;text-decoration:none;display:block}.card.new,.card.claimed{border-color:#d9901a;background:#fff8e8}
+table{width:100%;border-collapse:collapse;margin:8px 0}td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}input[type=number]{width:90px}select{max-width:100%}.err{background:#fde8e6;color:#a5281b;padding:10px;border-radius:10px}.warn{color:#b86e00;font-weight:600}.scroll{overflow-x:auto}</style></head><body>
+<div class="bar"><div class="wrap row"><a href="/staff/">Kitchen</a><a href="/staff/bills/">Bills</a><a href="/staff/tables/">Table PINs</a><a href="/staff/qr/">QR codes</a>{% if user.is_staff %}<a href="/staff/reports/">Reports</a><a href="/staff/reorder/">Dish order</a><a href="/admin/">Admin</a>{% endif %}
+<form method="post" action="/staff/logout/" style="margin-left:auto">{% csrf_token %}<button>Log out {{ user.username }}</button></form></div></div>
+<main class="wrap">{% block main %}{% endblock %}</main></body></html>

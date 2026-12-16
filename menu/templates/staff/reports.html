@@ -1,0 +1,7 @@
+{% extends "staff/base.html" %}{% block title %}Reports{% endblock %}{% block main %}
+<h1>Sales report</h1><form class="row"><label>From <input type="date" name="from" value="{{ start|date:'Y-m-d' }}"></label><label>To <input type="date" name="to" value="{{ end|date:'Y-m-d' }}"></label><button class="go">Show</button></form>
+<div class="cards"><div class="card">Sales<h1>₹{{ total }}</h1></div><div class="card">Paid bills<h1>{{ count }}</h1></div><div class="card">Average bill<h1>₹{{ average }}</h1></div></div>
+<h1>Best-selling dishes</h1><table><tr><th>Dish</th><th>Sold</th><th>Value ₹</th></tr>{% for r in best %}<tr><td>{{ r.name }}</td><td>{{ r.sold }}</td><td>{{ r.value|default_if_none:0 }}</td></tr>{% empty %}<tr><td>No sales in this period.</td></tr>{% endfor %}</table><p class="sm">Dish values are before any GST added on top.</p>
+<h1>By day</h1><table>{% for d, v in days %}<tr><td>{{ d|date:"D, d M" }}</td><td>₹{{ v }}</td></tr>{% endfor %}</table>
+<h1>By payment type</h1><table>{% for k, v in methods %}<tr><td>{{ k }}</td><td>₹{{ v }}</td></tr>{% endfor %}</table>
+<h1>Dine in and parcel</h1><table>{% for k, v in kinds %}<tr><td>{{ k }}</td><td>₹{{ v }}</td></tr>{% endfor %}</table>{% endblock %}

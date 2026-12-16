@@ -1,0 +1,15 @@
+{% extends "staff/base.html" %}{% block title %}Kitchen{% endblock %}{% block main %}
+<h1>Kitchen orders</h1><p class="row"><button id="sound">Turn sound on</button><span id="state" class="sm"></span><a id="claims" class="warn" href="/staff/bills/"></a></p><div id="list" class="cards"></div>{% csrf_token %}
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let seen=null,audio=null,claims=0;
+function beep(){if(!audio)return;const o=audio.createOscillator();o.connect(audio.destination);o.frequency.value=880;o.start();o.stop(audio.currentTime+.4)}
+async function load(){
+ try{const r=await fetch('/staff/orders/');if(!r.ok||r.redirected)throw 0;const d=await r.json();
+  if(seen&&(d.orders.some(o=>!seen.has(o.id))||d.claims>claims))beep();seen=new Set([...(seen||[]),...d.orders.map(o=>o.id)]);claims=d.claims;
+  $('#claims').textContent=claims?claims+' UPI payment(s) to check':'';
+  $('#list').innerHTML=d.orders.map(o=>`<div class="card ${o.status}"><b>${esc(o.where)}</b> · ${o.time}${o.parcel?' · <span class="warn">PARCEL</span>':''}<ul>${o.lines.map(l=>`<li><b>${l.qty} × ${esc(l.name)}</b> ${esc(l.portion)}<div class="sm">${esc(l.choices)}</div></li>`).join('')}</ul><div class="row">${o.status=='new'?`<button class="go" data-id="${o.id}" data-a="preparing">Accept</button><button data-id="${o.id}" data-a="cancelled">Reject</button>`:`<button class="go" data-id="${o.id}" data-a="served">${o.parcel?'Packed':'Served'}</button>`}<a href="/staff/bills/${o.bill}/">Bill</a></div></div>`).join('')||'<p>No open orders.</p>';
+  $('#state').textContent='Live'}catch(e){$('#state').textContent='Not connected. Reload or log in again.'}
+}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;b.disabled=true;await fetch(`/staff/orders/${b.dataset.id}/`,{method:'POST',headers:{'X-CSRFToken':$('[name=csrfmiddlewaretoken]').value},body:new URLSearchParams({action:b.dataset.a})});load()});
+$('#sound').onclick=()=>{audio=new AudioContext();beep();$('#sound').textContent='Sound is on'};load();setInterval(load,5000);
+</script>{% endblock %}

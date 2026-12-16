@@ -1,0 +1,13 @@
+{% extends "staff/base.html" %}{% block title %}Dish order{% endblock %}{% block main %}
+<style>ul{list-style:none;padding:0;max-width:520px}li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:4px 0;background:#fff}li span{flex:1}.grip{cursor:grab;touch-action:none;user-select:none;font-size:20px;color:var(--mute)}li.drag{border-color:var(--green);box-shadow:0 8px 20px #0002}</style>
+<h1>Dish order</h1><p>Drag ≡ or use the arrows. Changes save by themselves. <span id="state" class="warn" role="status"></span></p>{% csrf_token %}
+{% for key, items in groups %}<h3>{{ key.0 }} · {{ key.1 }}</h3><ul>{% for i in items %}<li data-id="{{ i.pk }}"><b class="grip" aria-hidden="true">≡</b><span>{{ i.name }}</span><button data-move="-1" aria-label="Move {{ i.name }} up">↑</button><button data-move="1" aria-label="Move {{ i.name }} down">↓</button></li>{% endfor %}</ul>{% endfor %}
+<script>
+const state=document.getElementById('state'),token=document.querySelector('main [name=csrfmiddlewaretoken]').value;
+async function save(ul){state.textContent='Saving…';try{const r=await fetch('/staff/reorder/',{method:'POST',headers:{'X-CSRFToken':token},body:JSON.stringify({ids:[...ul.children].map(li=>li.dataset.id)})});if(!r.ok)throw 0;state.textContent='Saved'}catch(e){state.textContent='Not saved. Reload and try again.'}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-move]');if(!b)return;const li=b.closest('li'),up=b.dataset.move<0,o=up?li.previousElementSibling:li.nextElementSibling;if(!o)return;up?o.before(li):o.after(li);save(li.parentElement)});
+document.addEventListener('pointerdown',e=>{const g=e.target.closest('.grip');if(!g)return;e.preventDefault();const li=g.closest('li'),ul=li.parentElement;li.classList.add('drag');
+ const move=ev=>{for(const o of ul.children){if(o===li)continue;const r=o.getBoundingClientRect();if(ev.clientY>r.top&&ev.clientY<r.bottom){ev.clientY<r.top+r.height/2?o.before(li):o.after(li);break}}};
+ const up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);li.classList.remove('drag');save(ul)};
+ addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+</script>{% endblock %}

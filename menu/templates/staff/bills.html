@@ -1,0 +1,6 @@
+{% extends "staff/base.html" %}{% block title %}Bills{% endblock %}{% block main %}
+<h1>Open bills</h1>
+<form method="post" action="/staff/bills/parcel/" class="row">{% csrf_token %}<input name="customer" placeholder="Parcel: customer name" required><input name="phone" placeholder="Phone" inputmode="tel"><button class="go">New parcel order</button></form><br>
+<div class="cards">{% for b, t in open %}<a class="card {{ b.payment }}" href="/staff/bills/{{ b.pk }}/"><b>{% if b.table %}{{ b.table }}{% else %}Parcel · {{ b.customer }}{% endif %}</b><div>₹{{ t.due }}{% if t.unpriced %} <span class="warn">+ price to enter</span>{% endif %}</div>{% if b.payment == "claimed" %}<div class="warn">Guest says paid ₹{{ b.claimed_amount }}. Check your UPI app.</div>{% endif %}<div class="sm">Bill {{ b.pk }} · opened {{ b.created|time:"g:i A" }}</div></a>{% empty %}<p>No open bills.</p>{% endfor %}</div>
+<h1>Closed in the last 24 hours</h1><table>{% for b, t in recent %}<tr><td><a href="/staff/bills/{{ b.pk }}/">Bill {{ b.pk }}</a></td><td>{{ b.table|default:"Parcel" }}</td><td>₹{{ t.due }}</td><td>{{ b.get_payment_display }} {{ b.get_method_display }}</td></tr>{% empty %}<tr><td>None yet.</td></tr>{% endfor %}</table>
+<script>setTimeout(()=>{if(!document.activeElement.matches('input'))location.reload()},15000)</script>{% endblock %}

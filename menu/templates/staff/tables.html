@@ -1,0 +1,4 @@
+{% extends "staff/base.html" %}{% block title %}Table PINs{% endblock %}{% block main %}
+<h1>Table PINs for today</h1>{% if need_pin %}<p>Tell the guests their table's PIN. It changes daily and after each bill is paid.</p>{% else %}<p class="warn">PIN checking is switched off in admin, under Settings.</p>{% endif %}
+<div class="cards">{% for t, pin in rows %}<div class="card"><b>{{ t }}</b><div style="font-size:34px;font-weight:800;letter-spacing:.2em">{{ pin }}</div><form method="post" action="/staff/bills/table/">{% csrf_token %}<input type="hidden" name="table" value="{{ t.pk }}"><button>Take order / open bill</button></form></div>{% endfor %}</div>
+<script>setTimeout(()=>location.reload(),20000)</script>{% endblock %}

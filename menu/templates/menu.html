@@ -3,66 +3,78 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head><body>
 <header><div class="wrap top"><div class="brand"><i></i><span>Paramount</span>{% if table %}<small style="margin-left:12px;background:var(--green);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px">Table {{ table.number }}</small>{% endif %}</div><div class="links"><a href="#menu">Menu</a><a href="#visit">Visit us</a></div></div>
 <div class="wrap hero"><div><h1><em>Mandhi,</em> biryani<br>and <em>fresh</em> juices</h1><p>Bakes and Restaurant · Mangode, Palakkad<br>Open 9 AM to 11 PM</p><a class="cta" href="#menu">See the menu</a></div><div class="plates" id="plates" aria-hidden="true"></div></div></header>
-<nav id="menutop"><div class="wrap"><div class="row tabs" id="tabs"></div><div class="row tools"><input type="search" id="q" placeholder="Search dishes" aria-label="Search dishes"><button id="veg">Veg only</button><button id="mine" hidden>My orders</button></div></div></nav>
+<nav id="menutop"><div class="wrap"><div class="row tabs" id="tabs"></div><div class="row tools"><input type="search" id="q" placeholder="Search dishes" aria-label="Search dishes"><button id="veg">Veg only</button><button id="lang" lang="ml">മലയാളം</button><button id="mine" hidden>My bill</button></div></div></nav>
 <main class="wrap" id="menu"></main><p class="note wrap">{% if table %}Prices in ₹. Ask your waiter if you need help.{% else %}Prices in ₹. To order, scan the QR code on your table.{% endif %}</p>
 <footer id="visit"><div class="wrap"><div><div class="brand"><i></i><span>Paramount</span></div><p>Bakes and Restaurant, Mangode, Palakkad</p></div><div><b>Opening hours</b><p>Every day, 9 AM to 11 PM</p></div><div><b>Call us</b><p><a href="tel:+919946666073">+91 99466 66073</a></p></div></div></footer>
 <button class="go" id="cartbtn" hidden></button><dialog id="dlg"></dialog>
 {% csrf_token %}{{ items|json_script:"items" }}{% include "_art.html" %}
 <script>
-const ORDERING={{ table|yesno:"true,false" }},TOKEN="{{ table.token|default:''|escapejs }}",UPI={{ upi|yesno:"true,false" }};
+const ORDERING={{ table|yesno:"true,false" }},TOKEN="{{ table.token|default:''|escapejs }}",NEEDPIN={{ need_pin|yesno:"true,false" }};
 const $=s=>document.querySelector(s),ITEMS=JSON.parse($('#items').textContent);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k+TOKEN))??d}catch(e){return d}};
 const keep=(k,v)=>{try{localStorage.setItem(k+TOKEN,JSON.stringify(v))}catch(e){}};
 const newRef=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,12);
-let cart=load('cart',[]),orders=load('orders',[]),cat='all',vegOnly=false,ref=newRef(),timer;
-const money=n=>n==null?'As per size':'₹'+n;
+let cart=load('cart',[]),billKey=load('bill',''),pin=load('pin',''),lang=load('lang','en'),cat='all',vegOnly=false,asParcel=false,ref=newRef(),timer;
+const ML={'All':'എല്ലാം','Search dishes':'വിഭവങ്ങൾ തിരയുക','Veg only':'വെജ് മാത്രം','My bill':'എന്റെ ബിൽ','Menu':'മെനു','Visit us':'ഞങ്ങളെ സന്ദർശിക്കൂ','See the menu':'മെനു കാണുക',"Today's special":'ഇന്നത്തെ സ്പെഷ്യൽ','Popular':'ജനപ്രിയം','Add':'ചേർക്കുക','Sold out':'തീർന്നു','No dishes match.':'വിഭവങ്ങളൊന്നും കണ്ടില്ല.','View cart':'കാർട്ട് കാണുക','Close':'അടയ്ക്കുക','Portion':'അളവ്','Note for the kitchen':'അടുക്കളയ്ക്കുള്ള കുറിപ്പ്','Quantity':'എണ്ണം','Add to cart':'കാർട്ടിൽ ചേർക്കുക','Your cart':'നിങ്ങളുടെ കാർട്ട്','Remove':'ഒഴിവാക്കുക','Total':'ആകെ','As per size':'വലുപ്പം അനുസരിച്ച്','Pack as parcel':'പാർസൽ ആയി വേണം','Table PIN (ask your waiter)':'ടേബിൾ പിൻ (വെയ്റ്ററോട് ചോദിക്കുക)','Place order':'ഓർഡർ ചെയ്യുക','Your bill':'നിങ്ങളുടെ ബിൽ','Sent to the kitchen':'അടുക്കളയിലേക്ക് അയച്ചു','Being prepared':'തയ്യാറാക്കുന്നു','Served':'വിളമ്പി','Cancelled. Please ask a waiter.':'റദ്ദാക്കി. വെയ്റ്ററോട് ചോദിക്കുക.','Parcel':'പാർസൽ','Not paid yet':'പണം അടച്ചിട്ടില്ല','Waiting for staff to confirm your payment':'ജീവനക്കാർ പണം സ്ഥിരീകരിക്കുന്നത് കാത്തിരിക്കുന്നു','Paid':'പണം അടച്ചു','Pay by UPI':'UPI വഴി പണം അടയ്ക്കുക','I have paid':'ഞാൻ പണം അടച്ചു','Or pay at the counter. UPI ID:':'അല്ലെങ്കിൽ കൗണ്ടറിൽ അടയ്ക്കാം. UPI ID:','Please pay at the counter.':'ദയവായി കൗണ്ടറിൽ പണം അടയ്ക്കുക.'};
+const T=s=>lang=='ml'&&ML[s]||s,L=(en,ml)=>lang=='ml'&&ml||en;
+const names=new Map(ITEMS.map(i=>[i.name,i.ml]));
+const money=n=>n==null?T('As per size'):'₹'+n;
 const pic=i=>i.img?`<img class="ph" src="${esc(i.img)}" alt="${esc(i.name)}" loading="lazy">`:art(i);
+const card=i=>`<article class="item ${i.available?'':'off'}"><div class="pic">${pic(i)}</div><b><span class="dot ${i.veg?'v':''}"></span>${esc(L(i.name,i.ml))}</b><div class="sm">${esc(i.desc)}</div>${i.special?`<span class="tag">${T("Today's special")}</span>`:i.popular?`<span class="tag">${T('Popular')}</span>`:''}<div class="price">${i.variants.map(v=>`<span>${i.variants.length>1?'<small>'+esc(v.label)+'</small> ':''}${money(v.price)}</span>`).join('')}</div>${!i.available?`<span class="sm">${T('Sold out')}</span>`:ORDERING?`<button data-add="${i.id}">+ ${T('Add')}</button>`:''}</article>`;
+const section=(title,list)=>list.length?`<h2>${esc(title)}</h2><div class="grid">${list.map(card).join('')}</div>`:'';
 function render(){
- const cats=[...new Map(ITEMS.map(i=>[i.cat,i.catName]))];
- $('#tabs').innerHTML=[['all','All'],...cats].map(([id,n])=>`<button data-cat="${esc(id)}" class="${cat==id?'on':''}">${esc(n)}</button>`).join('');
- const q=$('#q').value.trim().toLowerCase();let h='';
+ document.documentElement.lang=lang;$('#lang').textContent=lang=='ml'?'English':'മലയാളം';
+ $('#q').placeholder=T('Search dishes');$('#veg').textContent=T('Veg only');$('#mine').textContent=T('My bill');
+ const h1=$('header h1');h1.dataset.en??=h1.innerHTML;h1.innerHTML=lang=='ml'?'<em>മന്തി,</em> ബിരിയാണി,<br><em>ഫ്രഷ്</em> ജ്യൂസ്':h1.dataset.en;
+ document.querySelectorAll('header a').forEach(a=>{a.dataset.en??=a.textContent;a.textContent=T(a.dataset.en)});
+ const cats=[...new Map(ITEMS.map(i=>[i.cat,L(i.catName,i.catMl)]))];
+ $('#tabs').innerHTML=[['all',T('All')],...cats].map(([id,n])=>`<button data-cat="${esc(id)}" class="${cat==id?'on':''}">${esc(n)}</button>`).join('');
+ const q=$('#q').value.trim().toLowerCase(),match=i=>(!vegOnly||i.veg)&&(i.name+' '+i.ml+' '+i.sub).toLowerCase().includes(q);
+ let h=cat=='all'&&!q?section(T("Today's special"),ITEMS.filter(i=>i.special&&i.available&&match(i)))+section(T('Popular'),ITEMS.filter(i=>i.popular&&match(i))):'';
  for(const[id,name]of cats){if(cat!='all'&&cat!=id)continue;
-  const l=ITEMS.filter(i=>i.cat==id&&(!vegOnly||i.veg)&&(i.name+' '+i.sub).toLowerCase().includes(q));if(!l.length)continue;
+  const l=ITEMS.filter(i=>i.cat==id&&match(i));if(!l.length)continue;
   h+=`<h2>${esc(name)}</h2>`;
-  for(const s of new Set(l.map(i=>i.sub)))h+=`<h3>${esc(s)}</h3><div class="grid">`+l.filter(i=>i.sub==s).map(i=>`<article class="item ${i.available?'':'off'}"><div class="pic">${pic(i)}</div><b><span class="dot ${i.veg?'v':''}"></span>${esc(i.name)}</b><div class="sm">${esc(i.desc)}</div><div class="price">${i.variants.map(v=>`<span>${i.variants.length>1?'<small>'+esc(v.label)+'</small> ':''}${money(v.price)}</span>`).join('')}</div>${!i.available?'<span class="sm">Sold out</span>':ORDERING?`<button data-add="${i.id}">+ Add</button>`:''}</article>`).join('')+'</div>';
+  for(const s of new Set(l.map(i=>i.sub)))h+=`<h3>${esc(s)}</h3><div class="grid">${l.filter(i=>i.sub==s).map(card).join('')}</div>`;
  }
- $('#menu').innerHTML=h||'<p class="note">No dishes match.</p>';
- const n=cart.reduce((a,l)=>a+l.qty,0);$('#cartbtn').hidden=!ORDERING||!n;$('#cartbtn').textContent=`View cart (${n}) · ₹${total()}`;
- $('#mine').hidden=!ORDERING||!orders.length;
+ $('#menu').innerHTML=h||`<p class="note">${T('No dishes match.')}</p>`;
+ const n=cart.reduce((a,l)=>a+l.qty,0);$('#cartbtn').hidden=!ORDERING||!n;$('#cartbtn').textContent=`${T('View cart')} (${n}) · ₹${total()}`;
+ $('#mine').hidden=!ORDERING||!billKey;
  if(!$('#plates').innerHTML)$('#plates').innerHTML=['Kuzhi Mandhi','Beef Chukka','Watermelon Mojito'].map(x=>ITEMS.find(i=>i.name==x)).filter(Boolean).map(pic).join('');
 }
 const total=()=>cart.reduce((a,l)=>a+(l.price||0)*l.qty,0);
-function open(html){clearTimeout(timer);const d=$('#dlg');d.innerHTML='<div style="text-align:right"><button type="button" data-close>Close</button></div>'+html;if(!d.open)d.showModal()}
+function open(html){clearTimeout(timer);const d=$('#dlg');d.innerHTML=`<div style="text-align:right"><button type="button" data-close>${T('Close')}</button></div>`+html;if(!d.open)d.showModal()}
 function customize(i){
- open(`<h2>${esc(i.name)}</h2><div id="f"><fieldset><legend>Portion</legend>${i.variants.map((v,n)=>`<label><input type="radio" name="v" value="${n}" ${n?'':'checked'}> ${esc(v.label)} · ${money(v.price)}</label>`).join('')}</fieldset>${i.groups.map(g=>`<fieldset><legend>${esc(g.name)}</legend>${g.options.map((o,n)=>`<label><input type="${g.multi?'checkbox':'radio'}" name="g${g.id}" value="${o.id}" ${!g.multi&&!n?'checked':''}> ${esc(o.label)}${o.price?' +₹'+o.price:''}</label>`).join('')}</fieldset>`).join('')}<label>Note for the kitchen <input id="note" maxlength="120"></label><label>Quantity <input id="qty" type="number" min="1" max="20" value="1" style="width:80px"></label><p><button type="button" class="go" id="add">Add to cart</button></p></div>`);
+ open(`<h2>${esc(L(i.name,i.ml))}</h2><div id="f"><fieldset><legend>${T('Portion')}</legend>${i.variants.map((v,n)=>`<label><input type="radio" name="v" value="${n}" ${n?'':'checked'}> ${esc(v.label)} · ${money(v.price)}</label>`).join('')}</fieldset>${i.groups.map(g=>`<fieldset><legend>${esc(g.name)}</legend>${g.options.map((o,n)=>`<label><input type="${g.multi?'checkbox':'radio'}" name="g${g.id}" value="${o.id}" ${!g.multi&&!n?'checked':''}> ${esc(o.label)}${o.price?' +₹'+o.price:''}</label>`).join('')}</fieldset>`).join('')}<label>${T('Note for the kitchen')} <input id="note" maxlength="120"></label><label>${T('Quantity')} <input id="qty" type="number" min="1" max="20" value="1" style="width:80px"></label><p><button type="button" class="go" id="add">${T('Add to cart')}</button></p></div>`);
  $('#add').onclick=()=>{const v=i.variants[+$('#f [name=v]:checked').value],opts=i.groups.flatMap(g=>g.options.filter(o=>$(`#f input[value="${o.id}"][name="g${g.id}"]`).checked));
   const qty=Math.min(20,Math.max(1,parseInt($('#qty').value)||1)),note=$('#note').value.trim();
   cart.push({item:i.id,variant:v.id,options:opts.map(o=>o.id),note,qty,name:i.name,portion:i.variants.length>1?v.label:'',text:[...opts.map(o=>o.label),note].filter(Boolean).join(', '),price:v.price==null?null:v.price+opts.reduce((a,o)=>a+o.price,0)});
   ref=newRef();keep('cart',cart);$('#dlg').close();render()};
 }
 function showCart(err){
- const unpriced=cart.some(l=>l.price==null);
- open(`<h2>Your cart</h2>${cart.map((l,n)=>`<div class="line"><b>${l.qty} × ${esc(l.name)}</b> ${esc(l.portion)}<div class="sm">${esc(l.text)}</div><div class="row"><span class="price">${l.price==null?'As per size':'₹'+l.price*l.qty}</span><button type="button" data-rm="${n}">Remove</button></div></div>`).join('')}<p><b>Total ₹${total()}${unpriced?' + size-priced dishes':''}</b></p><fieldset><legend>Payment</legend><label><input type="radio" name="pay" value="counter" checked> Pay at the counter</label>${UPI&&!unpriced?'<label><input type="radio" name="pay" value="upi"> Pay now with a UPI app</label>':''}</fieldset><p style="color:#c0392b">${esc(err||'')}</p>${cart.length?'<button type="button" class="go" id="send">Place order</button>':''}`);
+ open(`<h2>${T('Your cart')}</h2>${cart.map((l,n)=>`<div class="line"><b>${l.qty} × ${esc(L(l.name,names.get(l.name)))}</b> ${esc(l.portion)}<div class="sm">${esc(l.text)}</div><div class="row"><span class="price">${l.price==null?T('As per size'):'₹'+l.price*l.qty}</span><button type="button" data-rm="${n}">${T('Remove')}</button></div></div>`).join('')}<p><b>${T('Total')} ₹${total()}${cart.some(l=>l.price==null)?' +':''}</b></p><label><input type="checkbox" id="parcel" ${asParcel?'checked':''}> ${T('Pack as parcel')}</label>${NEEDPIN?`<label>${T('Table PIN (ask your waiter)')} <input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(pin)}" style="width:110px"></label>`:''}<p style="color:#c0392b" role="alert">${esc(err||'')}</p>${cart.length?`<button type="button" class="go" id="send">${T('Place order')}</button>`:''}`);
  if($('#send'))$('#send').onclick=send;
 }
 async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':$('[name=csrfmiddlewaretoken]').value},body:JSON.stringify(body||{})});const d=await r.json().catch(()=>({error:'Something went wrong. Please call a waiter.'}));if(!r.ok)throw new Error(d.error||'Order failed.');return d}
 async function send(){
- $('#send').disabled=true;const method=$('[name=pay]:checked').value;
- try{const o=await post(`/t/${TOKEN}/order/`,{ref,method,lines:cart});cart=[];ref=newRef();keep('cart',cart);orders=[o.key,...orders].slice(0,5);keep('orders',orders);render();showOrders()}
+ $('#send').disabled=true;asParcel=$('#parcel').checked;if(NEEDPIN){pin=$('#pin').value.trim();keep('pin',pin)}
+ try{const b=await post(`/t/${TOKEN}/order/`,{ref,pin,parcel:asParcel,lines:cart});cart=[];asParcel=false;ref=newRef();keep('cart',cart);billKey=b.key;keep('bill',billKey);render();showBill()}
  catch(e){showCart(e instanceof TypeError?'No connection. Please try again.':e.message)}
 }
-const WORDS={new:'Sent to the kitchen',preparing:'Being prepared',served:'Served',cancelled:'Cancelled. Please ask a waiter.'},PAY={unpaid:'Not paid yet',claimed:'Waiting for staff to confirm your payment',paid:'Paid'};
-async function showOrders(){
- const all=(await Promise.all(orders.map(k=>fetch(`/o/${k}/`).then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean);
- open(`<h2>Your orders</h2>${all.map(o=>`<div class="line"><b>Order ${o.id} · ₹${o.total}${o.unpriced?' + size-priced dishes':''}</b><div>${WORDS[o.status]}</div><div class="sm">${PAY[o.payment]}</div><div class="sm">${o.lines.map(l=>esc(l.qty+' × '+l.name)).join(', ')}</div>${o.upi&&o.payment=='unpaid'?`<p class="row"><a class="cta" href="${esc(o.upi)}">Pay ₹${o.total} by UPI</a><button type="button" data-paid="${esc(o.key)}">I have paid</button></p><div class="sm">Or pay to UPI ID <b>${esc(o.upiId)}</b></div>`:''}</div>`).join('')||'<p>Could not load your orders. Please try again.</p>'}`);
- timer=setTimeout(()=>$('#dlg').open&&showOrders(),8000);
+const WORDS={new:'Sent to the kitchen',preparing:'Being prepared',served:'Served',cancelled:'Cancelled. Please ask a waiter.'},PAY={unpaid:'Not paid yet',claimed:'Waiting for staff to confirm your payment',paid:'Paid',void:'Cancelled. Please ask a waiter.'};
+async function showBill(){
+ const b=await fetch(`/b/${billKey}/`).then(r=>r.ok?r.json():null).catch(()=>null);
+ if(!b){open('<p>Could not load your bill. Please try again.</p>');return}
+ open(`<h2>${T('Your bill')} ${b.id}</h2>${b.orders.map(o=>`<div class="line"><b>${T(WORDS[o.status])}</b>${o.parcel?' · '+T('Parcel'):''}${o.lines.map(l=>`<div class="sm">${l.qty} × ${esc(L(l.name,names.get(l.name)))} ${l.price==null?'':'₹'+l.price*l.qty}</div>`).join('')}</div>`).join('')}<p><b>${T('Total')} ₹${b.due}${b.unpriced?' +':''}</b>${+b.tax?` <span class="sm">(GST ₹${esc(b.tax)})</span>`:''}</p><p>${T(PAY[b.payment])}</p>${b.upi&&b.payment=='unpaid'?`<p class="row"><a class="cta" href="${esc(b.upi)}">${T('Pay by UPI')} ₹${b.due}</a><button type="button" id="paid">${T('I have paid')}</button></p><div class="sm">${T('Or pay at the counter. UPI ID:')} <b>${esc(b.upiId)}</b></div>`:b.open&&b.payment=='unpaid'?`<p class="sm">${T('Please pay at the counter.')}</p>`:''}`);
+ if($('#paid'))$('#paid').onclick=async()=>{try{await post(`/b/${billKey}/paid/`)}catch(x){}showBill()};
+ if(b.open)timer=setTimeout(()=>$('#dlg').open&&showBill(),8000);
+ else{billKey='';pin='';keep('bill','');keep('pin','');render()}
 }
-document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.cat){cat=d.cat;render()}else if(d.add)customize(ITEMS.find(i=>i.id==d.add));else if('close'in d){clearTimeout(timer);$('#dlg').close()}
- else if(d.rm!==undefined){cart.splice(+d.rm,1);ref=newRef();keep('cart',cart);render();showCart()}
- else if(d.paid){try{await post(`/o/${d.paid}/paid/`)}catch(x){}showOrders()}});
+ else if(d.rm!==undefined){cart.splice(+d.rm,1);ref=newRef();keep('cart',cart);render();showCart()}});
 $('#dlg').addEventListener('cancel',()=>clearTimeout(timer));
 $('#q').oninput=render;$('#veg').onclick=e=>{vegOnly=!vegOnly;e.target.classList.toggle('on',vegOnly);render()};
-$('#cartbtn').onclick=()=>showCart();$('#mine').onclick=showOrders;render();
+$('#lang').onclick=()=>{lang=lang=='ml'?'en':'ml';keep('lang',lang);render()};
+$('#cartbtn').onclick=()=>showCart();$('#mine').onclick=showBill;render();
 </script></body></html>

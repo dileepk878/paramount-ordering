@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 from django.core.management.base import BaseCommand
 from django.db import transaction
+from menu import ml
 from menu.models import Category, CustomizationGroup, Item, Table
 
 
@@ -27,6 +28,7 @@ class Command(BaseCommand):
                 for v in i["variants"]:
                     item.variants.create(**v)
                 item.groups.set([groups[k] for k in i["groups"]])
+        ml.fill(Category, Item)
         if not Table.objects.exists():
             Table.objects.bulk_create([Table(number=n) for n in range(1, tables + 1)])
         self.stdout.write(f"{Item.objects.count()} dishes, {Table.objects.count()} tables")

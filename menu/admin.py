@@ -4,7 +4,7 @@ import io
 from django import forms
 from django.contrib import admin
 from PIL import Image, ImageOps
-from .models import Category, CustomizationGroup, Item, Line, Option, Order, Table, Variant
+from .models import Bill, Category, Change, CustomizationGroup, Item, Option, Settings, Table, Variant
 
 
 class VariantInline(admin.TabularInline):
@@ -38,8 +38,8 @@ class ItemForm(forms.ModelForm):
 @admin.register(Item)
 class ItemAdmin(admin.ModelAdmin):
     form = ItemForm
-    list_display = ["name", "category", "section", "available", "price_checked"]
-    list_editable = ["available", "price_checked"]
+    list_display = ["name", "name_ml", "category", "section", "available", "special", "price_checked"]
+    list_editable = ["available", "special", "price_checked"]
     list_filter = ["category", "price_checked", "available"]
     search_fields = ["name"]
     filter_horizontal = ["groups"]
@@ -67,13 +67,37 @@ class TableAdmin(admin.ModelAdmin):
     list_display = ["number", "active", "token"]
 
 
-class LineInline(admin.TabularInline):
-    model = Line
+class ReadOnly(admin.ModelAdmin):
+    """Bills are changed only on the staff pages, where every edit is logged."""
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+class ChangeInline(admin.TabularInline):
+    model = Change
     extra = 0
 
 
-@admin.register(Order)
-class OrderAdmin(admin.ModelAdmin):
-    list_display = ["id", "table", "status", "method", "payment", "total", "created"]
-    list_filter = ["status", "payment", "method", "created"]
-    inlines = [LineInline]
+@admin.register(Bill)
+class BillAdmin(ReadOnly):
+    list_display = ["id", "table", "payment", "method", "created", "closed"]
+    list_filter = ["payment", "method", "created"]
+    inlines = [ChangeInline]
+
+
+@admin.register(Settings)
+class SettingsAdmin(admin.ModelAdmin):
+    list_display = ["__str__", "require_pin", "gst_percent", "gstin"]
+
+    def has_add_permission(self, request):
+        return not Settings.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
