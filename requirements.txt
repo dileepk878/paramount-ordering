@@ -1,0 +1,6 @@
+django>=5.0
+qrcode>=7
+pillow
+whitenoise
+gunicorn
+psycopg[binary]

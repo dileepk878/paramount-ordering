@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Table QR codes</title>
+<style>body{font:14px system-ui;margin:20px}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.c{border:1px dashed #999;text-align:center;padding:12px;break-inside:avoid}.c svg{width:80%;height:auto}.u{font-size:9px;color:#666;word-break:break-all}@media print{.np{display:none}}</style></head><body>
+<p class="np"><button onclick="print()">Print</button> Check that the address under each code is your live website before printing.</p>
+<div class="g">{% for c in codes %}<div class="c"><h2>Table {{ c.table.number }}</h2>{{ c.svg }}<p>Scan to order</p><div class="u">{{ c.url }}</div></div>{% endfor %}</div></body></html>

@@ -1,0 +1,51 @@
+<script>{% verbatim %}
+function art(i){
+ const n=i.name.toLowerCase();let h=7;for(const c of n)h=(h*31+c.charCodeAt(0))>>>0;
+ const r=()=>(h=(h*1103515245+12345)>>>0)/4294967296, has=re=>re.test(n);
+ const id='g'+h.toString(36);
+ const pt=m=>{const a=r()*6.283,d=Math.sqrt(r())*m;return[100+Math.cos(a)*d,100+Math.sin(a)*d]};
+ const many=(c,m,f)=>Array.from({length:c},()=>f(...pt(m),r()*360)).join('');
+ const bit=(cols,w,ht)=>(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${ht}" fill="${cols[r()*cols.length|0]}" transform="rotate(${a} ${x} ${y})"/>`;
+ const chunk=(cols,s)=>(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})"><rect x="${-s}" y="${-s*.72}" width="${s*2}" height="${s*1.44}" rx="${s*.6}" fill="${cols[r()*cols.length|0]}"/><ellipse cx="${-s*.25}" cy="${-s*.3}" rx="${s*.5}" ry="${s*.18}" fill="#fff" opacity=".22"/></g>`;
+ const leaf=(x,y,a)=>`<path d="M0 0Q8-7 17 0Q8 7 0 0" fill="#3d8b37" transform="translate(${x} ${y}) rotate(${a})"/>`;
+ const onion=(x,y,a)=>`<path d="M-8 0A8 8 0 0 1 8 0" fill="none" stroke="#c98ab5" stroke-width="2.5" transform="translate(${x} ${y}) rotate(${a})"/>`;
+ let base='#fbfaf7',inner='#efece5',food='';
+ const drink=i.cat=='drinks'||has(/juice|shake|mojito|tea|coffee|boost|horlicks|badam|avil/);
+ if(drink){
+  const col=[[/black tea/,'#8a3b12'],[/lime tea|ginger/,'#c9862b'],[/coffee|boost|horlicks|chocolate|snickers|oreo/,'#7b4a2b'],[/black currant|grape|dates/,'#6d3566'],[/strawberry|watermelon|beetroot|anar|cocktail/,'#d7344a'],[/blue/,'#1c9fd6'],[/avocado|kiwi|apple mojito|cucumber|musambi|mint|guava/,'#9cc04a'],[/orange|carrot|mango|papaya|passion|shamam|mixed/,'#f39a1f'],[/pineapple|butterscotch|badam|spanish/,'#eebc3c'],[/tea/,'#b9773c']].find(c=>c[0].test(n));
+  const c=col?col[1]:'#f1dfb8';
+  if(i.sub=='Hot'){base='#fff';food=`<circle cx="100" cy="100" r="58" fill="#e8e4dc"/><path d="M148 82q38 18 0 40" fill="none" stroke="#fff" stroke-width="13"/><circle cx="100" cy="100" r="52" fill="#fff"/><circle cx="100" cy="100" r="42" fill="${c}"/><path d="M76 92q18-22 42-4" fill="none" stroke="#fff" stroke-width="5" opacity=".35" stroke-linecap="round"/>`}
+  else{inner=c;food=many(14,52,(x,y)=>`<circle cx="${x}" cy="${y}" r="${2+r()*4}" fill="#fff" opacity=".3"/>`)
+   +(/mojito|juice/.test(n)?many(4,42,(x,y,a)=>`<rect x="${x-9}" y="${y-9}" width="18" height="18" rx="4" fill="#fff" opacity=".45" transform="rotate(${a} ${x} ${y})"/>`)+many(5,44,leaf):'<circle cx="100" cy="100" r="34" fill="#fff6e2"/>'+many(12,28,bit(['#7b4a2b','#c98d3a','#d7344a'],3.5,2.5)))
+   +`<path d="M112 100L172 36" stroke="#e8a812" stroke-width="7" stroke-linecap="round"/>`}
+ } else if(i.cat=='breads'){
+  base='#b98a58';inner='#a97a4a';
+  const nan=has(/naan|kulcha/),white=has(/pathiri/),wheat=has(/wheat|chappathi|roti/);
+  const c=white?'#f7f1e2':wheat?'#cf9a58':'#e9bd6e';
+  food=[[-9,-8],[9,9]].map(([x,y])=>`<g transform="translate(${x} ${y})">${nan?`<path d="M100 40C148 50 164 112 140 142S66 168 48 128 62 34 100 40Z" fill="${c}" stroke="#c99248" stroke-width="2"/>`:`<circle cx="100" cy="100" r="55" fill="${c}" stroke="#c99248" stroke-width="2"/>`}</g>`).join('')
+   +(has(/porotta/)?[44,33,22,11].map(q=>`<circle cx="109" cy="109" r="${q}" fill="none" stroke="#b9772f" stroke-width="3" stroke-dasharray="${q*2} ${q/2}"/>`).join(''):'')
+   +many(white?5:22,42,bit(['#9a5a22','#b8742e'],4,3))+(has(/garlic|butter/)?many(14,40,bit(['#fff1b8','#3d8b37'],3,2)):'');
+ } else if(has(/biryani|mandhi/)){
+  food=`<circle cx="100" cy="100" r="66" fill="${has(/mandhi/)?'#e9b84a':'#ecc56b'}"/>`+many(330,62,bit(['#fff4cf','#f7d374','#e79a2c','#fffaf0'],4.2,1.3));
+  if(has(/egg/))food+=[[82,94],[120,112]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="21" ry="16" fill="#fff"/><circle cx="${x}" cy="${y}" r="8.5" fill="#f5b014"/>`).join('');
+  else if(has(/prawn/))food+=many(5,34,(x,y,a)=>`<path d="M-11 6C-13-14 16-15 12 8" fill="none" stroke="#e8682c" stroke-width="9" stroke-linecap="round" transform="translate(${x} ${y}) rotate(${a})"/>`);
+  else if(has(/veg|mushroom|paneer/))food+=many(12,42,chunk(has(/paneer/)?['#fbefc9','#d9a54a']:has(/mushroom/)?['#b08b66','#8d6a48']:['#e8702a','#4e9c3f','#d9432f'],8));
+  else if(!has(/rice/))food+=many(has(/mandhi/)?4:6,30,chunk(['#a9481c','#8a3512','#c0612a'],17));
+  food+=many(9,52,onion)+many(5,54,leaf);
+ } else if(has(/fish/)){
+  food=`<g transform="rotate(${-30+r()*16} 100 100)"><path d="M36 100C62 62 120 62 146 96L172 74Q164 100 172 126L146 104C120 138 62 138 36 100Z" fill="#b4461c"/>`+[70,92,114].map(x=>`<path d="M${x} 80q14 20 0 40" stroke="#6e2108" stroke-width="5" fill="none"/>`).join('')+'<circle cx="55" cy="95" r="4" fill="#2a1005"/></g>'+many(8,62,leaf)+many(6,60,onion);
+  if(has(/curry/))food='<circle cx="100" cy="100" r="66" fill="#c2451d"/>'+food;
+  if(has(/pollichathu/))food='<path d="M30 70L140 36L172 130L60 166Z" fill="#35662a"/>'+food;
+ } else if(has(/prawns|koonthal/)){
+  const sq=has(/koonthal/);
+  food=many(sq?14:11,48,(x,y,a)=>sq?`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="${r()>.5?'#d9691f':'#efa84a'}" stroke-width="7"/>`:`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-13 7C-15-16 19-17 14 9" fill="none" stroke="#e5622a" stroke-width="11" stroke-linecap="round"/><path d="M-9 0q9-13 18 0" fill="none" stroke="#ffc08a" stroke-width="3"/></g>`)+many(9,54,leaf)+many(5,50,onion);
+ } else {
+  const gravy=has(/gravy|masala|kuruma|butter|kadai|manchurian|roast/),mut=has(/mutton/);
+  const sauce=has(/kuruma/)?'#dca443':has(/butter/)?'#d9702a':has(/pepper/)?'#5a2e17':'#9b3414';
+  if(gravy)food=`<circle cx="100" cy="100" r="66" fill="${sauce}"/>`+many(20,56,(x,y)=>`<circle cx="${x}" cy="${y}" r="${2+r()*5}" fill="#f3a03c" opacity=".35"/>`);
+  food+=many(gravy?15:22,48,chunk(mut?['#6b2f1a','#83401f','#5a2614']:has(/chilli|manchurian/)?['#8f2c12','#a8451a','#6d2410']:['#4f2012','#6a2c16','#3d180d'],13))
+   +many(has(/pepper/)?45:8,54,bit(has(/pepper/)?['#1c120c']:['#d8412c','#4e9c3f'],has(/pepper/)?2:8,has(/pepper/)?2:3))+many(7,52,leaf)+(has(/chilli|fry|chukka|garlic/)?many(8,52,onion):'')+(has(/varutharachathu|kondattam/)?many(30,52,bit(['#fff0c8'],2.5,1.5)):'');
+ }
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="Illustration of ${esc(i.name)}"><defs><radialGradient id="${id}"><stop offset=".65" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></radialGradient><clipPath id="c${id}"><circle cx="100" cy="100" r="${drink&&i.sub!='Hot'?66:76}"/></clipPath></defs><ellipse cx="103" cy="110" rx="88" ry="86" fill="#000" opacity=".1"/><circle cx="100" cy="100" r="88" fill="${base}"/><circle cx="100" cy="100" r="${drink&&i.sub!='Hot'?66:76}" fill="${inner}"/><g${i.sub=='Hot'||i.cat=='breads'?'':` clip-path="url(#c${id})"`}>${food}</g><circle cx="100" cy="100" r="${drink&&i.sub!='Hot'?66:76}" fill="url(#${id})"/></svg>`;
+}
+{% endverbatim %}</script>

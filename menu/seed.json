@@ -1,0 +1,2376 @@
+{
+ "name": "Paramount",
+ "tag": "Bakes and Restaurant",
+ "place": "Mangode, Palakkad",
+ "hours": "9 AM to 11 PM",
+ "phone": "+91 99466 66073",
+ "cats": [
+  {
+   "id": "mandhi",
+   "name": "Mandhi and Biryani"
+  },
+  {
+   "id": "chinese",
+   "name": "Chinese and Specials"
+  },
+  {
+   "id": "breads",
+   "name": "Breads"
+  },
+  {
+   "id": "drinks",
+   "name": "Soft Drinks"
+  }
+ ],
+ "groups": {
+  "spice": {
+   "name": "Spice level",
+   "multi": false,
+   "options": [
+    {
+     "label": "Regular",
+     "price": 0
+    },
+    {
+     "label": "Less spicy",
+     "price": 0
+    },
+    {
+     "label": "Extra spicy",
+     "price": 0
+    }
+   ]
+  },
+  "extra": {
+   "name": "Extras",
+   "multi": true,
+   "options": [
+    {
+     "label": "Extra gravy",
+     "price": 0
+    },
+    {
+     "label": "Onion salad",
+     "price": 0
+    }
+   ]
+  },
+  "mandhi": {
+   "name": "Mandhi extras",
+   "multi": true,
+   "options": [
+    {
+     "label": "Extra mayonnaise",
+     "price": 0
+    },
+    {
+     "label": "Extra tomato chutney",
+     "price": 0
+    }
+   ]
+  },
+  "rice": {
+   "name": "Biryani extras",
+   "multi": true,
+   "options": [
+    {
+     "label": "Extra raita",
+     "price": 0
+    },
+    {
+     "label": "Extra pickle",
+     "price": 0
+    }
+   ]
+  },
+  "sugar": {
+   "name": "Sugar",
+   "multi": false,
+   "options": [
+    {
+     "label": "Normal",
+     "price": 0
+    },
+    {
+     "label": "Less sugar",
+     "price": 0
+    },
+    {
+     "label": "No sugar",
+     "price": 0
+    }
+   ]
+  },
+  "ice": {
+   "name": "Ice",
+   "multi": false,
+   "options": [
+    {
+     "label": "Normal ice",
+     "price": 0
+    },
+    {
+     "label": "Less ice",
+     "price": 0
+    },
+    {
+     "label": "No ice",
+     "price": 0
+    }
+   ]
+  },
+  "top": {
+   "name": "Toppings",
+   "multi": true,
+   "options": [
+    {
+     "label": "Ice cream scoop",
+     "price": 0
+    },
+    {
+     "label": "Dry fruits",
+     "price": 0
+    }
+   ]
+  }
+ },
+ "items": [
+  {
+   "id": "i0",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Chilli",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Quarter",
+     "price": 175
+    },
+    {
+     "label": "Half",
+     "price": 330
+    },
+    {
+     "label": "Full",
+     "price": 600
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i1",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Chilli Beef Gravy",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Quarter",
+     "price": 200
+    },
+    {
+     "label": "Half",
+     "price": 370
+    },
+    {
+     "label": "Full",
+     "price": 680
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i2",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Kondattam",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Quarter",
+     "price": 210
+    },
+    {
+     "label": "Half",
+     "price": 390
+    },
+    {
+     "label": "Full",
+     "price": 760
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i3",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Chukka",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Quarter",
+     "price": 210
+    },
+    {
+     "label": "Half",
+     "price": 390
+    },
+    {
+     "label": "Full",
+     "price": 740
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i4",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Fry",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 150
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i5",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Masala",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 150
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i6",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Roast",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 150
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i7",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Pepper Dry",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 180
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i8",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Pepper Gravy",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 200
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i9",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Kadai",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 200
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i10",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Butter",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 210
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i11",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Manchurian",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 210
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i12",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Garlic",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 200
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i13",
+   "cat": "chinese",
+   "sub": "Beef",
+   "name": "Beef Varutharachathu",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 190
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i14",
+   "cat": "chinese",
+   "sub": "Mutton",
+   "name": "Mutton Roast",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 240
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i15",
+   "cat": "chinese",
+   "sub": "Mutton",
+   "name": "Mutton Kadai",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 270
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i16",
+   "cat": "chinese",
+   "sub": "Mutton",
+   "name": "Mutton Chukka",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 280
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i17",
+   "cat": "chinese",
+   "sub": "Mutton",
+   "name": "Mutton Pepper Fry",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 300
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i18",
+   "cat": "chinese",
+   "sub": "Mutton",
+   "name": "Mutton Masala",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 300
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i19",
+   "cat": "chinese",
+   "sub": "Mutton",
+   "name": "Mutton Kuruma",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 240
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i20",
+   "cat": "chinese",
+   "sub": "Mutton",
+   "name": "Mutton Pepper Masala",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 300
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i21",
+   "cat": "chinese",
+   "sub": "Fish",
+   "name": "Fish Fry",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": null
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i22",
+   "cat": "chinese",
+   "sub": "Fish",
+   "name": "Fish Roast",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": null
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i23",
+   "cat": "chinese",
+   "sub": "Fish",
+   "name": "Fish Masala",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": null
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i24",
+   "cat": "chinese",
+   "sub": "Fish",
+   "name": "Fish Pollichathu",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": null
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i25",
+   "cat": "chinese",
+   "sub": "Fish",
+   "name": "Fish Fahim",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": null
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i26",
+   "cat": "chinese",
+   "sub": "Fish",
+   "name": "Fish Curry",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": null
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i27",
+   "cat": "chinese",
+   "sub": "Prawns and Koonthal",
+   "name": "Prawns Fry",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 230
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i28",
+   "cat": "chinese",
+   "sub": "Prawns and Koonthal",
+   "name": "Prawns Kondattam",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 300
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i29",
+   "cat": "chinese",
+   "sub": "Prawns and Koonthal",
+   "name": "Prawns Masala",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 250
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i30",
+   "cat": "chinese",
+   "sub": "Prawns and Koonthal",
+   "name": "Prawns Roast",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 250
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i31",
+   "cat": "chinese",
+   "sub": "Prawns and Koonthal",
+   "name": "Koonthal Masala",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 300
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i32",
+   "cat": "chinese",
+   "sub": "Prawns and Koonthal",
+   "name": "Koonthal Fry",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 290
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i33",
+   "cat": "chinese",
+   "sub": "Prawns and Koonthal",
+   "name": "Koonthal Roast",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 290
+    }
+   ],
+   "groups": [
+    "spice",
+    "extra"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i34",
+   "cat": "mandhi",
+   "sub": "Mandhi",
+   "name": "Kuzhi Mandhi",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Quarter",
+     "price": 180
+    },
+    {
+     "label": "Half",
+     "price": 340
+    },
+    {
+     "label": "Full",
+     "price": 650
+    }
+   ],
+   "groups": [
+    "mandhi"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i35",
+   "cat": "mandhi",
+   "sub": "Mandhi",
+   "name": "Mandhi Rice",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Quarter",
+     "price": 100
+    },
+    {
+     "label": "Half",
+     "price": 190
+    },
+    {
+     "label": "Full",
+     "price": 360
+    }
+   ],
+   "groups": [
+    "mandhi"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i36",
+   "cat": "mandhi",
+   "sub": "Mandhi",
+   "name": "Al Tharbi Mandhi",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Quarter",
+     "price": 200
+    },
+    {
+     "label": "Half",
+     "price": 380
+    },
+    {
+     "label": "Full",
+     "price": 750
+    }
+   ],
+   "groups": [
+    "mandhi"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i37",
+   "cat": "mandhi",
+   "sub": "Biryani",
+   "name": "Chicken Biryani",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Half",
+     "price": 100
+    },
+    {
+     "label": "Full",
+     "price": 160
+    }
+   ],
+   "groups": [
+    "rice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i38",
+   "cat": "mandhi",
+   "sub": "Biryani",
+   "name": "Beef Biryani",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Half",
+     "price": 115
+    },
+    {
+     "label": "Full",
+     "price": 170
+    }
+   ],
+   "groups": [
+    "rice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i39",
+   "cat": "mandhi",
+   "sub": "Biryani",
+   "name": "Mutton Biryani",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 240
+    }
+   ],
+   "groups": [
+    "rice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i40",
+   "cat": "mandhi",
+   "sub": "Biryani",
+   "name": "Egg Biryani",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 130
+    }
+   ],
+   "groups": [
+    "rice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i41",
+   "cat": "mandhi",
+   "sub": "Biryani",
+   "name": "Prawns Biryani",
+   "veg": false,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 210
+    }
+   ],
+   "groups": [
+    "rice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i42",
+   "cat": "mandhi",
+   "sub": "Biryani",
+   "name": "Veg Biryani",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 140
+    }
+   ],
+   "groups": [
+    "rice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i43",
+   "cat": "mandhi",
+   "sub": "Biryani",
+   "name": "Mushroom Biryani",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 170
+    }
+   ],
+   "groups": [
+    "rice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i44",
+   "cat": "mandhi",
+   "sub": "Biryani",
+   "name": "Paneer Biryani",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 170
+    }
+   ],
+   "groups": [
+    "rice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i45",
+   "cat": "mandhi",
+   "sub": "Biryani",
+   "name": "Biryani Rice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 110
+    }
+   ],
+   "groups": [
+    "rice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i46",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Kerala Porotta",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 15
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i47",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Wheat Porotta",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 20
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i48",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Nool Porotta",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 20
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i49",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Chappathi",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 14
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i50",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Tandoori Roti",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 25
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i51",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Butter Roti",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 30
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i52",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Naan",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 35
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i53",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Butter Naan",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 40
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i54",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Garlic Naan",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 50
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i55",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Kulcha",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 40
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i56",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Butter Kulcha",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 45
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i57",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Kuboos",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 8
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i58",
+   "cat": "breads",
+   "sub": "Breads",
+   "name": "Pathiri",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 10
+    }
+   ],
+   "groups": [],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i59",
+   "cat": "drinks",
+   "sub": "Hot",
+   "name": "Tea",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 15
+    }
+   ],
+   "groups": [
+    "sugar"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i60",
+   "cat": "drinks",
+   "sub": "Hot",
+   "name": "Black Tea",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 12
+    }
+   ],
+   "groups": [
+    "sugar"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i61",
+   "cat": "drinks",
+   "sub": "Hot",
+   "name": "Nescafe Coffee",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 25
+    }
+   ],
+   "groups": [
+    "sugar"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i62",
+   "cat": "drinks",
+   "sub": "Hot",
+   "name": "Boost",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 25
+    }
+   ],
+   "groups": [
+    "sugar"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i63",
+   "cat": "drinks",
+   "sub": "Hot",
+   "name": "Horlicks",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 25
+    }
+   ],
+   "groups": [
+    "sugar"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i64",
+   "cat": "drinks",
+   "sub": "Hot",
+   "name": "Hot Badam",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 30
+    }
+   ],
+   "groups": [
+    "sugar"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i65",
+   "cat": "drinks",
+   "sub": "Hot",
+   "name": "Lime Tea",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 15
+    }
+   ],
+   "groups": [
+    "sugar"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i66",
+   "cat": "drinks",
+   "sub": "Hot",
+   "name": "Ginger Tea",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 15
+    }
+   ],
+   "groups": [
+    "sugar"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i67",
+   "cat": "drinks",
+   "sub": "Healthy juices",
+   "name": "Cucumber Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 60
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i68",
+   "cat": "drinks",
+   "sub": "Healthy juices",
+   "name": "Beetroot Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 60
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i69",
+   "cat": "drinks",
+   "sub": "Healthy juices",
+   "name": "Carrot Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 80
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i70",
+   "cat": "drinks",
+   "sub": "Healthy juices",
+   "name": "Mixed Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i71",
+   "cat": "drinks",
+   "sub": "Mojitos",
+   "name": "Green Apple Mojito",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i72",
+   "cat": "drinks",
+   "sub": "Mojitos",
+   "name": "Blue Lagoon Mojito",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i73",
+   "cat": "drinks",
+   "sub": "Mojitos",
+   "name": "Lemon Mint Mojito",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i74",
+   "cat": "drinks",
+   "sub": "Mojitos",
+   "name": "Passion Fruit Mojito",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 110
+    }
+   ],
+   "groups": [
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i75",
+   "cat": "drinks",
+   "sub": "Mojitos",
+   "name": "Orange Mojito",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i76",
+   "cat": "drinks",
+   "sub": "Mojitos",
+   "name": "Watermelon Mojito",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i77",
+   "cat": "drinks",
+   "sub": "Mojitos",
+   "name": "Litchi Mojito",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 110
+    }
+   ],
+   "groups": [
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i78",
+   "cat": "drinks",
+   "sub": "Mojitos",
+   "name": "Kiwi Mojito",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 110
+    }
+   ],
+   "groups": [
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i79",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Spanish Delight",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 110
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i80",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Black Currant Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 110
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i81",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Strawberry Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 90
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i82",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Butterscotch Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i83",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Vanilla Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 90
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i84",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Pista Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i85",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Chocolate Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 110
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i86",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Mango Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 110
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i87",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Dates Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 120
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i88",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Apple Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 120
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i89",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Oreo Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 120
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i90",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Tender Coconut Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 90
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i91",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Avocado Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 130
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i92",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Snickers Shake",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 140
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i93",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Avil Milk",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 80
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i94",
+   "cat": "drinks",
+   "sub": "Shakes",
+   "name": "Avil Milk Special",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "sugar",
+    "top"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i95",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Passion Fruit Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 80
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i96",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Apple Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i97",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Anar Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i98",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Chikku Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i99",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Pineapple Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 80
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i100",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Orange Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 80
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i101",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Musambi Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 80
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i102",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Grape Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 80
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i103",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Cocktail Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i104",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Guava Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i105",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Watermelon Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 70
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i106",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Shamam Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i107",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Avocado Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 130
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i108",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Papaya Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 90
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i109",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Strawberry Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 110
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i110",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Kiwi Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 110
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  },
+  {
+   "id": "i111",
+   "cat": "drinks",
+   "sub": "Fresh juices",
+   "name": "Mango Juice",
+   "veg": true,
+   "variants": [
+    {
+     "label": "Regular",
+     "price": 100
+    }
+   ],
+   "groups": [
+    "sugar",
+    "ice"
+   ],
+   "available": true,
+   "check": true,
+   "desc": ""
+  }
+ ]
+}
