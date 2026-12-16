@@ -55,6 +55,11 @@ class OrderTests(TestCase):
         form.save()
         self.assertEqual(self.client.get(f"/photo/{self.item.pk}/")["Content-Type"], "image/jpeg")
 
+    def test_home_is_view_only(self):
+        r = self.client.get("/")
+        self.assertContains(r, "ORDERING=false")
+        self.assertNotContains(r, self.table.token)
+
     def test_staff_pages_need_login(self):
         for url in ("/staff/", "/staff/orders/", "/staff/qr/"):
             self.assertEqual(self.client.get(url).status_code, 302)

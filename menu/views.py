@@ -39,6 +39,11 @@ def photo(request, pk):
     return response
 
 
+def home(request):
+    """View-only menu. Ordering is only possible through a table's QR link."""
+    return render(request, "menu.html", {"table": None, "items": menu_data()})
+
+
 @ensure_csrf_cookie
 def table_menu(request, token):
     table = get_object_or_404(Table, token=token, active=True)

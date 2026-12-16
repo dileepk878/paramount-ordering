@@ -1,15 +1,11 @@
 from django.contrib import admin
-from django.http import HttpResponse
 from django.urls import path
 from menu import views
 
-def home(request):
-    return HttpResponse('<meta name="viewport" content="width=device-width,initial-scale=1">'
-                        '<h1>Paramount</h1><p>Scan the QR code on your table to order.</p>'
-                        '<p><a href="/staff/">Staff login</a></p>')
+
 
 urlpatterns = [
-    path("", home),
+    path("", views.home),
     path("admin/", admin.site.urls),
     path("t/<str:token>/", views.table_menu, name="table"),
     path("t/<str:token>/order/", views.place_order),

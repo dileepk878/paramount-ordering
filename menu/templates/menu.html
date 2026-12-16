@@ -1,13 +1,15 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Table {{ table.number }} · Paramount</title>{% include "_style.html" %}
-<style>.hd{padding:18px 0;background:#f6f7f2}.hd b{font-size:22px}.hd span{float:right;background:var(--green);color:#fff;border-radius:99px;padding:4px 14px}</style></head><body>
-<div class="hd"><div class="wrap"><b>Paramount</b><span>Table {{ table.number }}</span></div></div>
-<nav><div class="wrap"><div class="row tabs" id="tabs"></div><div class="row tools"><input type="search" id="q" placeholder="Search dishes" aria-label="Search dishes"><button id="veg">Veg only</button><button id="mine" hidden>My orders</button></div></div></nav>
-<main class="wrap" id="menu"></main><p class="note wrap">Prices in ₹. Ask your waiter if you need help.</p>
+<title>{% if table %}Table {{ table.number }} · {% endif %}Paramount menu</title>{% include "_style.html" %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></head><body>
+<header><div class="wrap top"><div class="brand"><i></i><span>Paramount</span>{% if table %}<small style="margin-left:12px;background:var(--green);color:#fff;border-radius:99px;padding:3px 12px;font-size:13px">Table {{ table.number }}</small>{% endif %}</div><div class="links"><a href="#menu">Menu</a><a href="#visit">Visit us</a></div></div>
+<div class="wrap hero"><div><h1><em>Mandhi,</em> biryani<br>and <em>fresh</em> juices</h1><p>Bakes and Restaurant · Mangode, Palakkad<br>Open 9 AM to 11 PM</p><a class="cta" href="#menu">See the menu</a></div><div class="plates" id="plates" aria-hidden="true"></div></div></header>
+<nav id="menutop"><div class="wrap"><div class="row tabs" id="tabs"></div><div class="row tools"><input type="search" id="q" placeholder="Search dishes" aria-label="Search dishes"><button id="veg">Veg only</button><button id="mine" hidden>My orders</button></div></div></nav>
+<main class="wrap" id="menu"></main><p class="note wrap">{% if table %}Prices in ₹. Ask your waiter if you need help.{% else %}Prices in ₹. To order, scan the QR code on your table.{% endif %}</p>
+<footer id="visit"><div class="wrap"><div><div class="brand"><i></i><span>Paramount</span></div><p>Bakes and Restaurant, Mangode, Palakkad</p></div><div><b>Opening hours</b><p>Every day, 9 AM to 11 PM</p></div><div><b>Call us</b><p><a href="tel:+919946666073">+91 99466 66073</a></p></div></div></footer>
 <button class="go" id="cartbtn" hidden></button><dialog id="dlg"></dialog>
 {% csrf_token %}{{ items|json_script:"items" }}{% include "_art.html" %}
 <script>
-const TOKEN="{{ table.token|escapejs }}",UPI={{ upi|yesno:"true,false" }};
+const ORDERING={{ table|yesno:"true,false" }},TOKEN="{{ table.token|default:''|escapejs }}",UPI={{ upi|yesno:"true,false" }};
 const $=s=>document.querySelector(s),ITEMS=JSON.parse($('#items').textContent);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k+TOKEN))??d}catch(e){return d}};
@@ -23,11 +25,12 @@ function render(){
  for(const[id,name]of cats){if(cat!='all'&&cat!=id)continue;
   const l=ITEMS.filter(i=>i.cat==id&&(!vegOnly||i.veg)&&(i.name+' '+i.sub).toLowerCase().includes(q));if(!l.length)continue;
   h+=`<h2>${esc(name)}</h2>`;
-  for(const s of new Set(l.map(i=>i.sub)))h+=`<h3>${esc(s)}</h3><div class="grid">`+l.filter(i=>i.sub==s).map(i=>`<article class="item ${i.available?'':'off'}"><div class="pic">${pic(i)}</div><b><span class="dot ${i.veg?'v':''}"></span>${esc(i.name)}</b><div class="sm">${esc(i.desc)}</div><div class="price">${i.variants.map(v=>`<span>${i.variants.length>1?'<small>'+esc(v.label)+'</small> ':''}${money(v.price)}</span>`).join('')}</div>${i.available?`<button data-add="${i.id}">+ Add</button>`:'<span class="sm">Sold out</span>'}</article>`).join('')+'</div>';
+  for(const s of new Set(l.map(i=>i.sub)))h+=`<h3>${esc(s)}</h3><div class="grid">`+l.filter(i=>i.sub==s).map(i=>`<article class="item ${i.available?'':'off'}"><div class="pic">${pic(i)}</div><b><span class="dot ${i.veg?'v':''}"></span>${esc(i.name)}</b><div class="sm">${esc(i.desc)}</div><div class="price">${i.variants.map(v=>`<span>${i.variants.length>1?'<small>'+esc(v.label)+'</small> ':''}${money(v.price)}</span>`).join('')}</div>${!i.available?'<span class="sm">Sold out</span>':ORDERING?`<button data-add="${i.id}">+ Add</button>`:''}</article>`).join('')+'</div>';
  }
  $('#menu').innerHTML=h||'<p class="note">No dishes match.</p>';
- const n=cart.reduce((a,l)=>a+l.qty,0);$('#cartbtn').hidden=!n;$('#cartbtn').textContent=`View cart (${n}) · ₹${total()}`;
- $('#mine').hidden=!orders.length;
+ const n=cart.reduce((a,l)=>a+l.qty,0);$('#cartbtn').hidden=!ORDERING||!n;$('#cartbtn').textContent=`View cart (${n}) · ₹${total()}`;
+ $('#mine').hidden=!ORDERING||!orders.length;
+ if(!$('#plates').innerHTML)$('#plates').innerHTML=['Kuzhi Mandhi','Beef Chukka','Watermelon Mojito'].map(x=>ITEMS.find(i=>i.name==x)).filter(Boolean).map(pic).join('');
 }
 const total=()=>cart.reduce((a,l)=>a+(l.price||0)*l.qty,0);
 function open(html){clearTimeout(timer);const d=$('#dlg');d.innerHTML='<div style="text-align:right"><button type="button" data-close>Close</button></div>'+html;if(!d.open)d.showModal()}
